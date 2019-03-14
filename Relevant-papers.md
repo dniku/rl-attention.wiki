@@ -5,7 +5,7 @@ If you are going to read through a paper and make notes please add it to the lis
 [arXiv](https://arxiv.org/abs/1812.11276) | [Github](https://github.com/yz93/Learn-to-Interpret-Atari-Agents)
 
 
-## Relevant papers from AISC 2
+## Papers from AISC 2
 
 ### Capture the Flag: the emergence of complex cooperative agents
 
