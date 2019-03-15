@@ -5,7 +5,7 @@ If you are going to read through a paper and make notes please add it to the lis
 [arXiv](https://arxiv.org/abs/1812.11276) | [Github](https://github.com/yz93/Learn-to-Interpret-Atari-Agents)
 
 
-## Papers from AISC 2
+# Papers from AISC 2
 
 ### Capture the Flag: the emergence of complex cooperative agents
 
@@ -37,3 +37,68 @@ If you are going to read through a paper and make notes please add it to the lis
 ### Visualizing Dynamics: from t-SNE to SEMI-MDPs
 
 [arXiv](https://arxiv.org/pdf/1606.07112v1.pdf)
+
+
+## Papers on saliency detection in RL
+
+### Visualizing and Discovering Behavioural Weaknesses in Deep Reinforcement Learning (Nov 2018) https://openreview.net/pdf?id=BJf9k305Fm (withdrawn from ICLR'19)
+**Idea:**
+1. Feed the input image through a VAE before giving it to the policy network.
+   Force the VAE to focus on reproducing the salient portion the input image,
+   where "salient" is defined as "using the network's guided backprop saliency map".
+2. Then use the VAE to generate synthetic states with specific characteristics
+   relevant to debugging (e.g. certain actions, abnormally high rewards, etc.)
+
+**Main reasons for rejection:**
+1. Not enough experiments shown (reviewers worry that results were cherrypicked)
+2. No trust in the guided backprop method to choose salient places.
+3. Skepticism whether VAEs can dream up states that are both novel and useful
+
+**Potential questions:**
+- (Meta) Since the paper was withdrawn for now, would it be okay for us to work
+  on this, or is that a jerk move?
+- Can we use the attention mechanism instead of the guided backprop mechanism and see
+  if we get better results?
+  
+
+
+## Papers on saliency detection generally
+
+### Sanity Checks for Saliency Maps (Oct 2018) https://arxiv.org/pdf/1810.03292.pdf
+**Idea:**
+1. Train an image classification model and use a backprop method to obtain a saliency map.
+2. Replace the weights of the top n layers with noise, effectively breaking the model.
+3. Run the backprop saliency method again and see what happens.
+
+**Results:**
+- Shockingly, not much happens at all. It turns out that backprop-based saliency seems
+to depend much more on the input image than on the model, and is therefore useless.
+
+
+### Evaluating Feature Importance Estimates (Jun 2018) https://arxiv.org/pdf/1806.10758.pdf
+**Idea:**
+1. Train an image classification model and use some method X to obtain a saliency map.
+2. Delete some of the salient pixels from the input images (sort of like dropout) and train the model again (from scratch). 
+3. If the model can still learn well, then evidently method X is useless.
+
+**Results:**
+- Backprop and other simple gradient-based methods are no better than random.
+- Ensemble-based methods are pretty good; particularly SmoothGrad-Squared and VarGrad.
+
+
+### Noise-adding Methods of Saliency Mapas Series of Higher Order Partial Derivative https://arxiv.org/pdf/1806.03000.pdf
+**Idea:**
+1. Everyone talks about noise-adding methods as if they "smooth out the gradients"
+   or some such handwavy claim.
+2. That is actually nonsense, and we should properly derive the math.
+
+**Results:**
+- By perturbing each pixel, the noise really just allows higher-order
+  derivatives to participate in the saliency map. In fact, in VarGrad, it's
+  *only* those higher-order derivatives that make up the saliency map, which
+  (surprisingly) suggests that "how does the network output change with this
+  pixel" is mostly irrelevant to saliency, but "how does the network output's
+  *change* change with this pixel" is more important.
+
+
+
