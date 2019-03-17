@@ -14,8 +14,12 @@ Test whether introducing various kinds of regularization on attention map help w
 ### Metrics
 
 * [Earth mover's distance](https://en.wikipedia.org/wiki/Earth_mover%27s_distance): quantify differences between approaches
-* [Hooker et al.](https://arxiv.org/abs/1806.10758): test whether saliency maps encode details useful for classification (but it is unclear how to apply this to RL)
+* [Hooker et al.](https://arxiv.org/abs/1806.10758): test whether saliency maps encode details essential for classification (but it is unclear how to apply this to RL)
 
 ### Environment
 
 Atari. (We would prefer to use one that is less black-box, but we are not aware of such.)
+
+### Implementation
+
+[`stable-baselines`](https://github.com/hill-a/stable-baselines) (fork of OpenAI Baselines, based on Tensorflow)
