@@ -70,7 +70,7 @@ Weird thing: they compute multiple attention masks (`N=2` in their experiments),
 
 **Idea:**
 1. Train an image classification model and use a backprop method to obtain a saliency map.
-2. Replace the weights of the top n layers with noise, effectively breaking the model.
+2. Replace the weights of n layers closest to the output with noise, effectively breaking the model.
 3. Run the backprop saliency method again and see what happens.
 
 **Results:**
