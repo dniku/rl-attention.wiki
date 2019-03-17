@@ -4,6 +4,7 @@ If you are going to read through a paper and make notes please add it to the lis
 
 [arXiv](https://arxiv.org/abs/1812.11276) | [Github](https://github.com/yz93/Learn-to-Interpret-Atari-Agents)
 
+Weird thing: they compute multiple attention masks (`N=2` in their experiments), but then sum them and only then apply them to the input tensor.
 
 # Papers from AISC 2
 
@@ -59,7 +60,6 @@ If you are going to read through a paper and make notes please add it to the lis
   on this, or is that a jerk move?
 - Can we use the attention mechanism instead of the guided backprop mechanism and see
   if we get better results?
-  
 
 
 ## Papers on saliency detection generally
@@ -78,7 +78,7 @@ to depend much more on the input image than on the model, and is therefore usele
 ### Evaluating Feature Importance Estimates (Jun 2018) https://arxiv.org/pdf/1806.10758.pdf
 **Idea:**
 1. Train an image classification model and use some method X to obtain a saliency map.
-2. Delete some of the salient pixels from the input images (sort of like dropout) and train the model again (from scratch). 
+2. Delete some of the salient pixels from the input images (sort of like dropout) and train the model again (from scratch).
 3. If the model can still learn well, then evidently method X is useless.
 
 **Results:**
