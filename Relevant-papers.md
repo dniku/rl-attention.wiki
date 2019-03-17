@@ -108,6 +108,3 @@ to depend much more on the input image than on the model, and is therefore usele
   (surprisingly) suggests that "how does the network output change with this
   pixel" is mostly irrelevant to saliency, but "how does the network output's
   *change* change with this pixel" is more important.
-
-
-
