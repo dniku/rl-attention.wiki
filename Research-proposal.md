@@ -9,7 +9,7 @@ There are multiple approaches to determining which areas of an input image are m
 Test whether introducing various kinds of regularization on attention map help with interpretability, score, or performance. The ideas we are going to test are:
 
 * Making attention map more discrete ("lumpy") by regularizing it with entropy loss. It is not clear what is the best way to apply entropy to attention maps (applying it per-pixel won't work because it will be too noisy). Possible ideas are applying entropy to downsampled or blurred images.
-* Enforcing clustering after applying attention to test whether this forces the agent to attend to meaningful objects or clusters or meaningful objects. A baseline for this could be an extra loss term to minimize KL-divergence between the distribution of attended vectors and a mixture of Gaussians with fixed means and covariances.
+* Enforcing clustering after applying attention to test whether this forces the agent to attend to meaningful objects or clusters or meaningful objects. A baseline for this could be an extra loss term to maximize log-likelihood of attended vectors with respect to a mixture of Gaussians with fixed means and covariances.
 
 ### Metrics
 
