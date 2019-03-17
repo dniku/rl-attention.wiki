@@ -64,7 +64,10 @@ Weird thing: they compute multiple attention masks (`N=2` in their experiments),
 
 ## Papers on saliency detection generally
 
-### Sanity Checks for Saliency Maps (Oct 2018) https://arxiv.org/pdf/1810.03292.pdf
+### Sanity Checks for Saliency Maps (Oct 2018)
+
+[arXiv](https://arxiv.org/pdf/1810.03292.pdf)
+
 **Idea:**
 1. Train an image classification model and use a backprop method to obtain a saliency map.
 2. Replace the weights of the top n layers with noise, effectively breaking the model.
@@ -75,7 +78,10 @@ Weird thing: they compute multiple attention masks (`N=2` in their experiments),
 to depend much more on the input image than on the model, and is therefore useless.
 
 
-### Evaluating Feature Importance Estimates (Jun 2018) https://arxiv.org/pdf/1806.10758.pdf
+### Evaluating Feature Importance Estimates (Jun 2018)
+
+[arXiv](https://arxiv.org/pdf/1806.10758.pdf)
+
 **Idea:**
 1. Train an image classification model and use some method X to obtain a saliency map.
 2. Delete some of the salient pixels from the input images (sort of like dropout) and train the model again (from scratch).
@@ -86,7 +92,10 @@ to depend much more on the input image than on the model, and is therefore usele
 - Ensemble-based methods are pretty good; particularly SmoothGrad-Squared and VarGrad.
 
 
-### Noise-adding Methods of Saliency Mapas Series of Higher Order Partial Derivative https://arxiv.org/pdf/1806.03000.pdf
+### Noise-adding Methods of Saliency Map as Series of Higher Order Partial Derivative
+
+[arXiv](https://arxiv.org/pdf/1806.03000.pdf)
+
 **Idea:**
 1. Everyone talks about noise-adding methods as if they "smooth out the gradients"
    or some such handwavy claim.
