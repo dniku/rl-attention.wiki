@@ -1,19 +1,21 @@
 **Research question:** can built-in attention help debug RL agents that rely on visual input?
 
-**Description:** There are multiple approaches to determining which areas of an input image are most responsible in a neural network’s decision ([1]: backprop into input, [2]: guided backprop, [3]: blurring parts of input). All of these approaches are not end-to-end, i.e. the network is not trained with interpretability in mind. There is also some prior work on implementing visual attention in RL ([4]: DQN+LSTM+attention, mixed results; [5]: Tensorboard plugin implementing [3] developed during AISC2).
+### Background
 
-The primary goal of this project is to construct an agent architecture that would be a) competitive with SotA, b) have built-in attention, and provide its visualization. There are several open questions here:
+There are multiple approaches to determining which areas of an input image are most responsible in a neural network’s decision. Attention-based models for RL agents are investigated in [Yang et al.](https://arxiv.org/abs/1812.11276) (CNN, Rainbow, good results) and [Sorokin et al.](http://arxiv.org/abs/1512.01693) (LSTM, DQN, mixed results). There are also multiple papers on saliency maps for trained models: [Simonyan et al.](https://arxiv.org/abs/1312.6034) (backprop into input), [Springenberg et al.](http://arxiv.org/abs/1412.6806) (guided backprop), [Greydanus et al.](http://arxiv.org/abs/1711.00138) (blurring parts of input). During AISC2, a [Tensorboard plugin](https://github.com/andrewschreiber/agent) implementing [Greydanus et al.](http://arxiv.org/abs/1711.00138) was developed.
 
-* What kinds of attention provide the most interpretable visualizations?
-* What kinds of attention introduce minimal score penalty?
-* What kinds of attention introduce minimal performance penalty (in terms of FPS, both during training and inference)?
-* Is there a way to get the best of three worlds?
+### Goal
 
-A subsequent question can be the following: does introducing various kinds of regularization on attention map help with interpretability, score, or performance? One idea for regularization is enforcing clustering after applying attention to test whether this forces the agent to attend to meaningful objects or clusters or meaningful objects. A baseline for this could be an extra loss term to minimize KL-divergence between the distribution of attended vectors and a mixture of Gaussians with fixed means and covariances.
+Test whether introducing various kinds of regularization on attention map help with interpretability, score, or performance. The ideas we are going to test are:
 
-**Links:**
-* [1] https://arxiv.org/abs/1312.6034
-* [2] http://arxiv.org/abs/1412.6806
-* [3] http://arxiv.org/abs/1711.00138
-* [4] http://arxiv.org/abs/1512.01693
-* [5] https://github.com/andrewschreiber/agent
+* Making attention map more discrete ("lumpy") by regularizing it with entropy loss. It is not clear what is the best way to apply entropy to attention maps (applying it per-pixel won't work because it will be too noisy). Possible ideas are applying entropy to downsampled or blurred images.
+* Enforcing clustering after applying attention to test whether this forces the agent to attend to meaningful objects or clusters or meaningful objects. A baseline for this could be an extra loss term to minimize KL-divergence between the distribution of attended vectors and a mixture of Gaussians with fixed means and covariances.
+
+### Metrics
+
+* [Earth mover's distance](https://en.wikipedia.org/wiki/Earth_mover%27s_distance): quantify differences between approaches
+* [Hooker et al.](https://arxiv.org/abs/1806.10758): test whether saliency maps encode details useful for classification (but it is unclear how to apply this to RL)
+
+### Environment
+
+Atari. (We would prefer to use one that is less black-box, but we are not aware of such.)
