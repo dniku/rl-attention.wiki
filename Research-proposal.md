@@ -1,4 +1,4 @@
-**Research question:** Can built-in attention help debug RL agents that rely on visual input?
+**Research question:** How can we improve built-in attention for debugging RL agents that rely on visual input?
 
 ### Background
 
