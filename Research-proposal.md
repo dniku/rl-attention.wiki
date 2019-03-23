@@ -2,14 +2,52 @@
 
 ### Background
 
-There are multiple approaches for determining which areas of an input image are most responsible for a neural network’s decision. Attention-based models for RL agents are investigated in [Yang et al.](https://arxiv.org/abs/1812.11276) (CNN, Rainbow, good results) and [Sorokin et al.](http://arxiv.org/abs/1512.01693) (LSTM, DQN, mixed results). There are also multiple papers on saliency maps for trained models: [Simonyan et al.](https://arxiv.org/abs/1312.6034) (backprop into input), [Springenberg et al.](http://arxiv.org/abs/1412.6806) (guided backprop), [Greydanus et al.](http://arxiv.org/abs/1711.00138) (blurring parts of input). During AISC2, a [Tensorboard plugin](https://github.com/andrewschreiber/agent) implementing [Greydanus et al.](http://arxiv.org/abs/1711.00138) was developed.
+Recent years have seen a growing interest in techniques to determine which areas
+of an input image are most responsible for a neural network's output
+("explainable AI", "interpretable AI", "decision attribution", etc.). Such tools
+are of critical importance for developers trying to identify weaknesses in their
+trained models. During AISC2, a [Tensorboard
+plugin](https://github.com/andrewschreiber/agent) implementing [Greydanus et
+al.](http://arxiv.org/abs/1711.00138) was developed.
+
+The techniques proposed so far are based on a wide range of vastly different
+ideas, and their performance is typically evaluated by comparison against simple
+benchmarks (such as gradient-based saliency maps, [Simonyan et
+al.](https://arxiv.org/abs/1312.6034)) on standard image classification tasks.
+Widely used techniques include *guided backpropagation* ([Springenberg et
+al.](http://arxiv.org/abs/1412.6806)), *perturbation* (partial occlusion or blurring)
+([Greydanus et al.](http://arxiv.org/abs/1711.00138)), noise-adding *ensemble methods* ([Smilkov et al.](https://arxiv.org/pdf/1706.03825.pdf)),
+*layer-wise relevance propagation* ([Bach et al.](https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0130140)),
+*contextual decomposition* ([Murdoch et al.](https://arxiv.org/abs/1801.05453)), and many variations on each of them.
+
+One particular approach involves a set of additional network layers implementing a multiplicative attention mask. This has been studied in an RL context by [Yang et al.](https://arxiv.org/abs/1812.11276) (CNN,
+Rainbow, good results) and [Sorokin et al.](http://arxiv.org/abs/1512.01693) (LSTM, DQN, mixed results).
+
 
 ### Goal
 
-Test whether adding various kinds of regularization to an attention map improves interpretability, score, or performance. The ideas we are going to test are:
+For this project, we intend to better characterize the performance of such
+attention-based saliency maps on RL tasks.
 
-* Making the attention map more discrete ("lumpy") by regularizing it using entropy loss. It is not clear what is the best way to apply entropy to attention maps (applying it per-pixel won't work because it will be too noisy). Possible ideas are applying entropy to downsampled or blurred images.
-* Enforcing clustering after applying attention to test whether this forces the agent to attend to meaningful objects or clusters or meaningful objects. A baseline for this could be an extra loss term to maximize the log-likelihood of attended vectors with respect to a mixture of Gaussians with fixed means and covariances.
+One particular concern is that the masks obtained typically appear washed-out
+and blurry. On one hand, this might be an indication that the RL network truly
+requires a large, fuzzy area of pixels to make good decisions, instead of
+focusing on particular entities within the image. On the other hand, if this is
+false, then much more informative attention masks could be obtained by enforcing
+a less blurry appearance, without reducing the network performance significantly.
+
+We plan to examine this by imposing various kinds of regularizations on the attention mask, such as:
+
+* **Entropy loss:** an added loss term representing the entropy of the attention mask.
+  Lower-entropy distributions are more discrete ("lumpy"). It is not clear what is
+  the best way to apply entropy loss to attention maps (applying it per-pixel will reward sharp pixel-sized peaks and likely produce noisy results). Possible ideas are applying entropy to downsampled or blurred images.
+
+* **Mixed Gaussian clustering:** an added loss term representing how badly the attention mask deviates
+  from a mixture of Gaussians, the peaks of which would correspond to clusters of attention that ideally coincide with meaningful objects in the input image.
+
+Time permitting, we also hope to test different architectures for the attention
+mechanism, document their impact on the performance, and compare the results to
+at least some of the more well-known methods listed above.
 
 ### Metrics
 
