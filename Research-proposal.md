@@ -61,3 +61,7 @@ at least some of the more well-known methods listed above.
 ### Implementation
 
 [`stable-baselines`](https://github.com/hill-a/stable-baselines) (fork of OpenAI Baselines, based on Tensorflow)
+
+### Deliverable
+
+A writeup (in some form, either blog post or paper) of how attention built into RL agents behaves after applying extra loss terms to it. Time permitting, also a quantification (with various metrics) of how built-in attention is different from other methods for generating saliency maps.
