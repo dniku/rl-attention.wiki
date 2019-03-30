@@ -6,7 +6,7 @@ If you are going to read through a paper and make notes please add it to the lis
 
 Weird thing: they compute multiple attention masks (`N=2` in their experiments), but then sum them and only then apply them to the input tensor.
 
-# Papers from AISC 2
+## Papers from AISC 2
 
 ### Capture the Flag: the emergence of complex cooperative agents
 
