@@ -108,3 +108,23 @@ to depend much more on the input image than on the model, and is therefore usele
   (surprisingly) suggests that "how does the network output change with this
   pixel" is mostly irrelevant to saliency, but "how does the network output's
   *change* change with this pixel" is more important.
+
+
+## Papers on attention in general
+
+### Attention is not Explanation (Feb 2019)
+
+[arXiv](https://arxiv.org/pdf/1902.10186.pdf)
+
+**Idea:**
+1. In NLP, everyone treats attention masking as a perfect explanation for what the network is doing. Is that correct?
+2. Let's run a model on a sentence and then mess with the attention layer. What happens to the output?
+
+**Results:**
+- When comparing the attention weights to other saliency methods, the correlation is quite weak (<=0.5), both for gradient-based methods (which we know to be bad, so may be irrelevant), and also for perturbation/leave-one-out methods (cause for concern!).
+- It's really easy to find attention masks that look totally different (i.e. that attend to arguably irrelevant words) and still give the same output with the same strong confidence.
+
+**Thoughts:**
+- As far as I understand, the adversarial attention weights were computed for every individual sentence. This proves that nets are vulnerable to adversarial attacks on their attention layers (perhaps that isn't surprising, especially since the decision space of sentiment analysis models is so small), but it doesn't invalidate attention as a concept. Unless I misunderstand the work, the title seems a bit sensationalist.
+- It's unclear how these findings translate to image-based models, but I'm sure those can be fooled, too.
+- Nevertheless the paper is a good reminder that attention masking is quite a blunt instrument, good for excluding irrelevant input but not very useful for explaining how relationships between parts of the input affected the decision. They point to some other NLP papers that build structural relationships into their attention mechanism (I'm still working through those)
