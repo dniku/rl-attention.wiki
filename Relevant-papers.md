@@ -18,6 +18,18 @@ Weird thing: they compute multiple attention masks (`N=2` in their experiments),
 ### Graying the black box: Understanding DQNs
 
 [arXiv](https://arxiv.org/pdf/1602.02658.pdf)
+**Idea**
+
+Let's put model over RL model such that it provides us a meaningful representation of an agent's logic.
+
+**Main trick**
+
+Build Markov Decision Process (MPD) with n states, clusterize this states into C classes and extract "skills". Using this knowledge visualize agent's behavior.
+
+**Resume**
+
+There are a lot of gray zones in the paper. No source code. Some ideas seem like ad-hocs.
+ 
 
 ### How to Use t-SNE Effectively
 
