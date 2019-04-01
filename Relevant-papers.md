@@ -35,6 +35,36 @@ Weird thing: they compute multiple attention masks (`N=2` in their experiments),
 
 [arXiv](https://arxiv.org/pdf/1711.00138.pdf)
 
+**Idea:**
+
+We want to understand what features are taken by an agent for decision making. This knowledge may help us to design reward function, debug an agent, etc. Unfortunately, most of modern RL visualization methods such as t-SNE embeddings, Jacobian Salience map, reward curves are difficult for non-experts to interpret, due to the need to understand expert-level concepts. This paper proposes a special technique to visualize a silence map for policy and ![](https://i.ibb.co/488FpNc/V-p.gif).
+
+**Main trick**
+
+Let's define perturbation as:
+
+![](https://i.ibb.co/PTSxMsk/pertrub.gif)
+
+Where ![](https://i.ibb.co/WnYf5NQ/I-t.gif) -- image at time ![](https://i.ibb.co/RgkJgnz/t.gif), ![](https://i.ibb.co/ZYM41Ym/Phi.gif) denote the perturbation ![](https://i.ibb.co/WnYf5NQ/I-t.gif) centered at pixel coordinetes ![](https://i.ibb.co/h1VGY6p/ij.gif), ![](https://i.ibb.co/PGXGnnR/circle.gif) -- Hadamard product ![](https://i.ibb.co/d4LsFQX/A.gif) -- Gaussian mixture, interpolation coefficient ![](https://i.ibb.co/TM0vPdp/M.gif). 
+
+Perturbation makes policy less certain about the object location, blurs it.
+
+The saliency metric for policy as the follows:
+
+![](https://i.ibb.co/KytQc38/S-p.gif)
+
+where
+
+![](https://i.ibb.co/b2MGYGC/I.gif)
+
+The saliency map for ![](https://i.ibb.co/488FpNc/V-p.gif):
+
+![](https://i.ibb.co/8P3pYQY/S-v-p.gif)
+
+**Resume**
+
+Overall, good article with source code. Make a lot of sense for me. Their way of visualizing really makes life easier.
+
 ### Visualizing Dynamics: from t-SNE to SEMI-MDPs
 
 [arXiv](https://arxiv.org/pdf/1606.07112v1.pdf)
