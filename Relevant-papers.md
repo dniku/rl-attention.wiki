@@ -1,85 +1,11 @@
 If you are going to read through a paper and make notes please add it to the list below with your name so we know what is being covered.
 
+
 ### Learn to Interpret Atari Agents
 
 [arXiv](https://arxiv.org/abs/1812.11276) | [Github](https://github.com/yz93/Learn-to-Interpret-Atari-Agents)
 
 Weird thing: they compute multiple attention masks (`N=2` in their experiments), but then sum them and only then apply them to the input tensor.
-
-## Papers from AISC 2
-
-### Capture the Flag: the emergence of complex cooperative agents
-
-[Deepmind](https://deepmind.com/blog/capture-the-flag/)
-
-### Feature Visualization
-[Distill](https://distill.pub/2017/feature-visualization/)
-
-### Graying the black box: Understanding DQNs
-
-[arXiv](https://arxiv.org/pdf/1602.02658.pdf)
-**Idea**
-
-Let's put model over RL model such that it provides us a meaningful representation of an agent's logic.
-
-**Main trick**
-
-Build Markov Decision Process (MPD) with n states, clusterize this states into C classes and extract "skills". Using this knowledge visualize agent's behavior.
-
-**Resume**
-
-There are a lot of gray zones in the paper. No source code. Some ideas seem like ad-hocs.
- 
-
-### How to Use t-SNE Effectively
-
-[Distill](https://distill.pub/2016/misread-tsne/)
-
-### The Building Blocks of Interpretability
-
-[Distill](https://distill.pub/2018/building-blocks/)
-
-### Visual Interpretability for Deep Learning: a Survey
-
-[arXiv](https://arxiv.org/pdf/1802.00614.pdf)
-
-### Visualizing and Understanding Atari Agents
-
-[arXiv](https://arxiv.org/pdf/1711.00138.pdf)
-
-**Idea:**
-
-We want to understand what features are taken by an agent for decision making. This knowledge may help us to design reward function, debug an agent, etc. Unfortunately, most of modern RL visualization methods such as t-SNE embeddings, Jacobian Salience map, reward curves are difficult for non-experts to interpret, due to the need to understand expert-level concepts. This paper proposes a special technique to visualize a silence map for policy and ![](https://i.ibb.co/488FpNc/V-p.gif).
-
-**Main trick**
-
-Let's define perturbation as:
-
-![](https://i.ibb.co/PTSxMsk/pertrub.gif)
-
-Where ![](https://i.ibb.co/WnYf5NQ/I-t.gif) -- image at time ![](https://i.ibb.co/RgkJgnz/t.gif), ![](https://i.ibb.co/ZYM41Ym/Phi.gif) denote the perturbation ![](https://i.ibb.co/WnYf5NQ/I-t.gif) centered at pixel coordinetes ![](https://i.ibb.co/h1VGY6p/ij.gif), ![](https://i.ibb.co/PGXGnnR/circle.gif) -- Hadamard product ![](https://i.ibb.co/d4LsFQX/A.gif) -- Gaussian mixture, interpolation coefficient ![](https://i.ibb.co/TM0vPdp/M.gif). 
-
-Perturbation makes policy less certain about the object location, blurs it.
-
-The saliency metric for policy as the follows:
-
-![](https://i.ibb.co/KytQc38/S-p.gif)
-
-where
-
-![](https://i.ibb.co/b2MGYGC/I.gif)
-
-The saliency map for ![](https://i.ibb.co/488FpNc/V-p.gif):
-
-![](https://i.ibb.co/8P3pYQY/S-v-p.gif)
-
-**Resume**
-
-Overall, good article with source code. Make a lot of sense for me. Their way of visualizing really makes life easier.
-
-### Visualizing Dynamics: from t-SNE to SEMI-MDPs
-
-[arXiv](https://arxiv.org/pdf/1606.07112v1.pdf)
 
 
 ## Papers on saliency detection in RL
@@ -170,3 +96,80 @@ to depend much more on the input image than on the model, and is therefore usele
 - As far as I understand, the adversarial attention weights were computed for every individual sentence. This proves that nets are vulnerable to adversarial attacks on their attention layers (perhaps that isn't surprising, especially since the decision space of sentiment analysis models is so small), but it doesn't invalidate attention as a concept. Unless I misunderstand the work, the title seems a bit sensationalist.
 - It's unclear how these findings translate to image-based models, but I'm sure those can be fooled, too.
 - Nevertheless the paper is a good reminder that attention masking is quite a blunt instrument, good for excluding irrelevant input but not very useful for explaining how relationships between parts of the input affected the decision. They point to some other NLP papers that build structural relationships into their attention mechanism (I'm still working through those)
+
+
+## Papers from AISC 2
+
+### Capture the Flag: the emergence of complex cooperative agents
+
+[Deepmind](https://deepmind.com/blog/capture-the-flag/)
+
+### Feature Visualization
+[Distill](https://distill.pub/2017/feature-visualization/)
+
+### Graying the black box: Understanding DQNs
+
+[arXiv](https://arxiv.org/pdf/1602.02658.pdf)
+**Idea**
+
+Let's put model over RL model such that it provides us a meaningful representation of an agent's logic.
+
+**Main trick**
+
+Build Markov Decision Process (MPD) with n states, clusterize this states into C classes and extract "skills". Using this knowledge visualize agent's behavior.
+
+**Resume**
+
+There are a lot of gray zones in the paper. No source code. Some ideas seem like ad-hocs.
+
+
+### How to Use t-SNE Effectively
+
+[Distill](https://distill.pub/2016/misread-tsne/)
+
+### The Building Blocks of Interpretability
+
+[Distill](https://distill.pub/2018/building-blocks/)
+
+### Visual Interpretability for Deep Learning: a Survey
+
+[arXiv](https://arxiv.org/pdf/1802.00614.pdf)
+
+### Visualizing and Understanding Atari Agents
+
+[arXiv](https://arxiv.org/pdf/1711.00138.pdf)
+
+**Idea:**
+
+We want to understand what features are taken by an agent for decision making. This knowledge may help us to design reward function, debug an agent, etc. Unfortunately, most of modern RL visualization methods such as t-SNE embeddings, Jacobian Salience map, reward curves are difficult for non-experts to interpret, due to the need to understand expert-level concepts. This paper proposes a special technique to visualize a silence map for policy and ![](https://i.ibb.co/488FpNc/V-p.gif).
+
+**Main trick**
+
+Let's define perturbation as:
+
+![](https://i.ibb.co/PTSxMsk/pertrub.gif)
+
+Where ![](https://i.ibb.co/WnYf5NQ/I-t.gif) -- image at time ![](https://i.ibb.co/RgkJgnz/t.gif), ![](https://i.ibb.co/ZYM41Ym/Phi.gif) denote the perturbation ![](https://i.ibb.co/WnYf5NQ/I-t.gif) centered at pixel coordinetes ![](https://i.ibb.co/h1VGY6p/ij.gif), ![](https://i.ibb.co/PGXGnnR/circle.gif) -- Hadamard product ![](https://i.ibb.co/d4LsFQX/A.gif) -- Gaussian mixture, interpolation coefficient ![](https://i.ibb.co/TM0vPdp/M.gif).
+
+Perturbation makes policy less certain about the object location, blurs it.
+
+The saliency metric for policy as the follows:
+
+![](https://i.ibb.co/KytQc38/S-p.gif)
+
+where
+
+![](https://i.ibb.co/b2MGYGC/I.gif)
+
+The saliency map for ![](https://i.ibb.co/488FpNc/V-p.gif):
+
+![](https://i.ibb.co/8P3pYQY/S-v-p.gif)
+
+**Resume**
+
+Overall, good article with source code. Make a lot of sense for me. Their way of visualizing really makes life easier.
+
+### Visualizing Dynamics: from t-SNE to SEMI-MDPs
+
+[arXiv](https://arxiv.org/pdf/1606.07112v1.pdf)
+
