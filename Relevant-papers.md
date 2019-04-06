@@ -173,3 +173,41 @@ Overall, good article with source code. Make a lot of sense for me. Their way of
 
 [arXiv](https://arxiv.org/pdf/1606.07112v1.pdf)
 
+
+## Papers on interpretability in general
+
+1. Simonyan, K., Vedaldi, A. & Zisserman, A. Deep Inside Convolutional Networks: Visualising Image Classification Models and Saliency Maps. https://arxiv.org/abs/1312.6034 `[cs]` (2013).
+2. Zeiler, M. D. & Fergus, R. Visualizing and Understanding Convolutional Networks. https://arxiv.org/abs/1311.2901 `[cs]` (2013).
+3. Springenberg, J. T., Dosovitskiy, A., Brox, T. & Riedmiller, M. Striving for Simplicity: The All Convolutional Net. https://arxiv.org/abs/1412.6806 `[cs]` (2014).
+4. Sorokin, I., Seleznev, A., Pavlov, M., Fedorov, A. & Ignateva, A. Deep Attention Recurrent Q-Network. https://arxiv.org/abs/1512.01693 `[cs]` (2015).
+5. Bojarski, M. et al. VisualBackProp: efficient visualization of CNNs. https://arxiv.org/abs/1611.05418 `[cs]` (2016).
+6. Lipton, Z. C. The Mythos of Model Interpretability. https://arxiv.org/abs/1606.03490 `[cs, stat]` (2016).
+7. Mousavi, S., Schukat, M., Howley, E., Borji, A. & Mozayani, N. Learning to predict where to look in interactive environments using deep recurrent q-learning. https://arxiv.org/abs/1612.05753 `[cs]` (2016).
+8. Noh, H., Araujo, A., Sim, J., Weyand, T. & Han, B. Large-Scale Image Retrieval with Attentive Deep Local Features. https://arxiv.org/abs/1612.06321 `[cs]` (2016).
+9. Ribeiro, M. T., Singh, S. & Guestrin, C. ‘Why Should I Trust You?’: Explaining the Predictions of Any Classifier. https://arxiv.org/abs/1602.04938 `[cs, stat]` (2016).
+10. Selvaraju, R. R. et al. Grad-CAM: Visual Explanations from Deep Networks via Gradient-based Localization. https://arxiv.org/abs/1610.02391 `[cs]` (2016).
+11. Zahavy, T., Zrihem, N. B. & Mannor, S. Graying the black box: Understanding DQNs. https://arxiv.org/abs/1602.02658 `[cs]` (2016).
+12. Bau, D., Zhou, B., Khosla, A., Oliva, A. & Torralba, A. Network Dissection: Quantifying Interpretability of Deep Visual Representations. https://arxiv.org/abs/1704.05796 `[cs]` (2017).
+13. Dabkowski, P. & Gal, Y. Real Time Image Saliency for Black Box Classifiers. https://arxiv.org/abs/1705.07857 `[stat]` (2017).
+14. Doshi-Velez, F. & Kim, B. Towards A Rigorous Science of Interpretable Machine Learning. https://arxiv.org/abs/1702.08608 `[cs, stat]` (2017).
+15. Fong, R. & Vedaldi, A. Interpretable Explanations of Black Boxes by Meaningful Perturbation. 2017 IEEE International Conference on Computer Vision (ICCV) 3449–3457 (2017). doi:10/gcsk62
+16. Greydanus, S., Koul, A., Dodge, J. & Fern, A. Visualizing and Understanding Atari Agents. https://arxiv.org/abs/1711.00138 `[cs]` (2017).
+17. Kindermans, P.-J. et al. The (Un)reliability of saliency methods. https://arxiv.org/abs/1711.00867 `[cs, stat]` (2017).
+18. Koh, P. W. & Liang, P. Understanding Black-box Predictions via Influence Functions. https://arxiv.org/abs/1703.04730 `[cs, stat]` (2017).
+19. Oord, A. van den, Vinyals, O. & Kavukcuoglu, K. Neural Discrete Representation Learning. https://arxiv.org/abs/1711.00937 `[cs]` (2017).
+20. Shrikumar, A., Greenside, P. & Kundaje, A. Learning Important Features Through Propagating Activation Differences. https://arxiv.org/abs/1704.02685 `[cs]` (2017).
+21. Sundararajan, M., Taly, A. & Yan, Q. Axiomatic Attribution for Deep Networks. https://arxiv.org/abs/1703.01365 `[cs]` (2017).
+22. Zhu, F., Li, H., Ouyang, W., Yu, N. & Wang, X. Learning Spatial Regularization with Image-level Supervisions for Multi-label Image Classification. https://arxiv.org/abs/1702.05891 `[cs]` (2017).
+23. Adadi, A. & Berrada, M. Peeking Inside the Black-Box: A Survey on Explainable Artificial Intelligence (XAI). IEEE Access 6, 52138–52160 (2018).
+24. Adebayo, J. et al. Sanity Checks for Saliency Maps. https://arxiv.org/abs/1810.03292 `[cs, stat]` (2018).
+25. Ancona, M., Ceolini, E., Öztireli, C. & Gross, M. Towards better understanding of gradient-based attribution methods for Deep Neural Networks. https://openreview.net/forum?id=Sy21R9JAW (2018).
+26. Guidotti, R. et al. A Survey of Methods for Explaining Black Box Models. ACM Comput. Surv. 51, 93:1–93:42 http://doi.acm.org/10.1145/3236009 (2018).
+27. Hooker, S., Erhan, D., Kindermans, P.-J. & Kim, B. Evaluating Feature Importance Estimates. https://arxiv.org/abs/1806.10758 `[cs, stat]` (2018).
+28. Morcos, A. S., Barrett, D. G. T., Rabinowitz, N. C. & Botvinick, M. On the importance of single directions for generalization. https://arxiv.org/abs/1803.06959 `[cs, stat]` (2018).
+29. Rodríguez, P., Cucurull, G., Gonzàlez, J., Gonfaus, J. M. & Roca, X. A Painless Attention Mechanism for Convolutional Neural Networks. https://openreview.net/forum?id=rJe7FW-Cb (2018).
+30. Rupprecht, C., Ibrahim, C. & Pal, C. Visualizing and Discovering Behavioural Weaknesses in Deep Reinforcement Learning. https://openreview.net/forum?id=BJf9k305Fm (2018).
+31. Yang, Z., Bai, S., Zhang, L. & Torr, P. H. S. Learn to Interpret Atari Agents. https://arxiv.org/abs/1812.11276 `[cs, stat]` (2018).
+32. Zanca, D. & Gori, M. Visual Attention driven by Convolutional Features. https://arxiv.org/abs/1807.10576 `[cs]` (2018).
+33. Zong, B. et al. Deep Autoencoding Gaussian Mixture Model for Unsupervised Anomaly Detection. https://openreview.net/forum?id=BJJLHbb0- (2018).
+34. Jain, S. & Wallace, B. C. Attention is not Explanation. https://arxiv.org/abs/1902.10186 `[cs]` (2019).
+35. Mrabah, N., Khan, N. M. & Ksantini, R. Deep Clustering with a Dynamic Autoencoder. https://arxiv.org/abs/1901.07752 `[cs, stat]` (2019).
